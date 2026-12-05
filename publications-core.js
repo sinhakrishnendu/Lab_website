@@ -77,7 +77,9 @@
     if (!clean || !/^[A-Z0-9“"(]/.test(clean)) return "";
     // Protect abbreviations such as "(L.) Merr.", "e.g." and "et al." from being read as sentence ends.
     const ABBR = /\b(e\.g|i\.e|et al|Merr|spp?|var|cf|vs|approx|Fig|[A-Z])\./g;
-    const guarded = clean.replace(ABBR, (m) => m.replace(/\./g, "\u2024"));
+    const guarded = clean
+      .replace(ABBR, (m) => m.replace(/\./g, "\u2024"))
+      .replace(/(\d)\.(\d)/g, "$1\u2024$2"); // decimals such as 3.28%
     const sentences = (guarded.match(/[^.!?]+[.!?]+(\s|$)/g) || [guarded]).map((t) => t.replace(/\u2024/g, "."));
     let out = "";
     for (const sentence of sentences) {
@@ -293,10 +295,18 @@
     return markSuperseded(records, config).sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
   };
 
+  // The settings lists override the stored flag, so saved snapshots follow them too.
+  const isCorresponding = (record, config = {}) => {
+    const doi = normalizeDoi(record.doi);
+    if ((config.notCorrespondingDois || []).map(normalizeDoi).includes(doi)) return false;
+    if ((config.correspondingDois || []).map(normalizeDoi).includes(doi)) return true;
+    return record.corresponding === true;
+  };
+
   // Homepage tiles: original research only (reviews excluded), corresponding author.
   const selectLatest = (records, kind, count = 3, config = {}) =>
     records
-      .filter((r) => r.kind === kind && r.corresponding === true && !r.supersededBy)
+      .filter((r) => r.kind === kind && isCorresponding(r, config) && !r.supersededBy)
       .filter((r) => !(r.kind === "article" && isReview(r, config)))
       .sort((a, b) => sortKey(b).localeCompare(sortKey(a)))
       .slice(0, count);

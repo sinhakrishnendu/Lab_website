@@ -80,6 +80,9 @@
     return links.join("");
   };
 
+  // Hand-written summaries in publications-config.js always win, even over saved snapshots.
+  const summaryOf = (record) => config.summaries?.[record.doi] || record.summary;
+
   const kindLabel = { article: "Journal article", preprint: "Preprint", chapter: "Book chapter", other: "Other" };
   const review = (record) => record.kind === "article" && core.isReview(record, config);
 
@@ -96,7 +99,7 @@
           <p class="pub-meta"><em>${esc(record.venue)}</em>, ${esc(formatDate(record))}</p>
           <h3><a href="${esc(record.href)}" target="_blank" rel="noreferrer">${rich(record.title)}</a></h3>
           ${record.authors?.length ? `<p class="pub-authors">${authorList(record)}</p>` : ""}
-          ${record.summary ? `<p class="pub-summary">${rich(record.summary)}</p>` : ""}
+          ${summaryOf(record) ? `<p class="pub-summary">${rich(summaryOf(record))}</p>` : ""}
           <p class="pub-links">${linkRow(record)}</p>
         </div>
       </article>`;

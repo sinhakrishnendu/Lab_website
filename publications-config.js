@@ -21,6 +21,7 @@ window.PUBLICATION_CONFIG = {
 
   correspondingDois: [
     "10.64898/2026.10.13.758758", // Asgard tRNA introns preprint (OpenAlex lists no corresponding author)
+    "10.64898/2026.11.22.768365", // Gyps vulture CYP2C45 preprint (OpenAlex lists no corresponding author)
   ],
   notCorrespondingDois: [
     // "10.xxxx/example",
@@ -56,13 +57,17 @@ window.PUBLICATION_CONFIG = {
     "Anopheles gambiae", "Anopheles darlingi", "Anopheles",
     "Plasmodium falciparum", "Plasmodium",
     "Arabidopsis thaliana", "Arabidopsis",
-    "Glycine max", "Escherichia coli", "Enterobacter ludwigii", "Enterobacter", "Cirrhinus mrigala", "Saccharomyces cerevisiae", "Drosophila melanogaster",
+    "Glycine max", "Gyps", "Escherichia coli", "Enterobacter ludwigii", "Enterobacter", "Cirrhinus mrigala", "Saccharomyces cerevisiae", "Drosophila melanogaster",
     "in vitro", "in vivo", "in silico",
   ],
 
   // Optional one-sentence summaries. When a DOI is not listed here, the first
   // sentences of the abstract from OpenAlex are used instead.
   summaries: {
+    "10.21203/rs.3.rs-11881393/v1":
+      "Measuring how often single-gene trees assign donors correctly, on 406 genes of settled origin, places about a fifth of the first eukaryote's prokaryote-derived gene families with its archaeal host and most of the rest with bacterial partners.",
+    "10.64898/2026.11.22.768365":
+      "A premature stop codon in the bird gene CYP2C45 is shared by all eight living Gyps vultures, arose once on the Gyps stem, and is absent from 27 other raptors.",
     "10.64898/2026.10.13.758761":
       "A transcriptomic clock applied to 115 RNA-seq libraries shows that warmth shifts Anopheles gambiae to an older transcriptional state early in adult life, without speeding up the pace of ageing.",
     "10.64898/2026.10.13.758758":

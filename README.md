@@ -15,7 +15,7 @@ https://sinhakrishnendu.github.io/Lab_website/
 Scholarly profiles:
 
 - ORCID: <https://orcid.org/0000-0001-9590-3875>
-- Google Scholar: <https://scholar.google.com/citations?user=ZEI-IzMAAAAJ&hl=en&authuser=1>
+- Google Scholar: <https://scholar.google.com/citations?user=gQ6JMjcAAAAJ&hl=en>
 
 ## Repository Structure
 
@@ -41,7 +41,6 @@ Scholarly profiles:
     ├── preprints/
     │   ├── biorxiv-logo.png
     │   └── ecoevorxiv-logo.jpg
-    ├── molecular-evolution-hero.png
     ├── krishnendu-sinha.jpeg
     ├── nabanita-ghosh.jpeg
     ├── sutapa-sanyal.jpeg
@@ -52,6 +51,13 @@ Scholarly profiles:
 ```
 
 `index.html` is the group homepage. `publications.html` is the complete, filterable publication list. `styles.css` holds the visual identity, `figure.js` draws Fig. 1, and `script.js` handles navigation.
+
+## Site files for browsers and search engines
+
+- `404.html` is shown by GitHub Pages for any address that does not exist on the site.
+- `sitemap.xml` lists the pages for search engines (submit it once in Google Search Console if you use it).
+- `assets/favicon.svg`, `assets/favicon-32.png` and `assets/apple-touch-icon.png` are the browser-tab and phone home-screen icons, drawn from the site's tree logo.
+- Profile photos are stored at display size (about 3× the size they appear on screen), so keep new photos square and around 300–700 px wide.
 
 ## News
 
